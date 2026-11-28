@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="et">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="portfolio-website" />
+    <meta name="theme-color" content="#0c0a10" />
+    <title>portfolio-website</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="Go to homepage">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span>portfolio-website<span class="brand-dot">.</span></span>
+      </a>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Open navigation"
+        aria-expanded="false"
+        aria-controls="primary-navigation"
+      >
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="navigation" id="primary-navigation" aria-label="Main navigation">
+        <a href="#about">About me</a>
+        <a href="#projects">Projects</a>
+        <a href="#contacts">Contacts</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero section-wrap" id="home">
+        <div class="hero-card reveal">
+          <p class="eyebrow">SYSTEMS · NETWORKS · SECURITY</p>
+          <h1>Anastasia Jušinskaja portfolio website</h1>
+          <p class="hero-lead">System Administrator</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#about">
+              About me
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
+            </a>
+            <a class="button button-secondary" href="#projects">Projects</a>
+          </div>
+          <div class="hero-divider"></div>
+          <div class="hero-facts" aria-label="Areas of focus">
+            <div><span class="fact-label">OPERATING SYSTEMS</span><span>Linux &amp; Windows</span></div>
+            <div><span class="fact-label">INFRASTRUCTURE</span><span>Servers &amp; Networks</span></div>
+            <div><span class="fact-label">SECURITY</span><span>Firewalls &amp; VPN</span></div>
+          </div>
+        </div>
+        <a class="scroll-cue" href="#about">
+          <span class="scroll-line"></span>
+          scroll
+        </a>
+      </section>
+      <section class="section-wrap content-section about-section" id="about">
+        <div class="section-heading reveal">
+          <p class="eyebrow">01 — ABOUT</p>
+          <h2>ABOUT ME</h2>
+        </div>
+        <div class="about-copy reveal">
+          <p>
+            I work with Linux and Windows Server operating systems, configure
+            network infrastructure (routing, VLAN, VPN, DNS, DHCP, NAT), and
+            ensure system security, including configuring firewalls, hardening,
+            access control, and working with SSL/TLS certificates. I deploy and
+            administer web servers and databases, and automate routine processes
+            and server maintenance. I set up monitoring systems to track
+            infrastructure health and performance, and organize regular data
+            backups and recovery.
+          </p>
+          <p>
+            As part of my studies and personal projects, I have deployed virtual
+            testbeds and full-scale server infrastructure from scratch, configured
+            inter-subnet routing, secure VPN tunnels, and traffic segmentation. I
+            have performed deep troubleshooting by examining system logs,
+            analyzing network packets, and tracing error stacks to identify and
+            resolve the root causes of service outages.
+          </p>
+          <p>
+            I handle multitasking calmly, prioritize effectively during
+            incidents, and communicate issues clearly. I'm open to challenging
+            tasks, internships, and project-based work.
+          </p>
+        </div>
+      </section>
+      <section class="section-wrap content-section projects-section" id="projects">
+        <div class="section-heading reveal">
+          <p class="eyebrow">02 — PROJECTS</p>
+          <h2>PROJECTS</h2>
+        </div>
+        <div class="project-grid">
+          <article class="project-card reveal">
+            <h3>Windows ricing</h3>
+            <p>This project is a collection of dotfiles and scripts for customizing Windows to look and feel like Linux. It features configured window tiling, custom keybindings, a functional top status bar, utility scripts, and application login automation.</p>
+            <br><br><br>
+            <a class="project-link" href="https://github.com/kuaworu/windows-ricing" target="_blank" rel="noopener noreferrer">repository</a>
+          </article>
+          <article class="project-card reveal" aria-label="Project 2">
+            <h3>Web development</h3>
+            <p>I work with web development and know HTML, CSS, and JavaScript. I build custom websites to order.</p>
+            <br><br><br><br><br>
+            <a href="web-dev.html" class="project-link">website examples</a>
+          </article>
+          <article class="project-card reveal" aria-label="Project 3">
+            <h3>Design and Implementation of a Centralized Logging and Event Analysis System Using the ELK Stack</h3>
+            <p>This project is my final thesis in my third year at Techno TLN (Tallinn College of Technology).</p>
+            <br><br><br><br>
+            <a class="project-link" href="https://github.com/kuaworu/" target="_blank" rel="noopener noreferrer">repository</a> <!--потом добавить ссылку на репо-->
+          </article>
+          <article class="project-card reveal" aria-label="Project 4"></article>
+        </div>
+      </section>
+      <section class="section-wrap content-section contacts-section" id="contacts">
+        <div class="section-heading reveal">
+          <p class="eyebrow">03 — CONTACTS</p>
+          <h2>CONTACTS</h2>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer section-wrap">
+      <a class="brand" href="#home">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span>portfolio-website<span class="brand-dot">.</span></span>
+      </a>
+      <p>Systems administration · Networks · Security</p>
+      <span>© <span id="current-year"></span></span>
+    </footer>
+  </body>
+</html>

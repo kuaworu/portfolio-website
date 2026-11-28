@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="et">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A collection of websites created by Anastasia Jušinskaja." />
+    <meta name="theme-color" content="#0c0a10" />
+    <title>Website examples — Anastasia Jušinskaja</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./index.html" aria-label="Back to portfolio homepage">
+        <span class="brand-mark" aria-hidden="true">&lt;_</span>
+        <span>portfolio-website<span class="brand-dot">.</span></span>
+      </a>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Open navigation"
+        aria-expanded="false"
+        aria-controls="primary-navigation">
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="navigation" id="primary-navigation" aria-label="Main navigation">
+        <a href="./index.html">Home</a>
+        <a href="#websites">Websites</a>
+        <a href="./index.html#contacts">Contacts</a>
+      </nav>
+    </header>
+    <main class="examples-page section-wrap" id="home">
+      <div class="examples-shell">
+        <div class="examples-content">
+          <section class="examples-section" id="websites">
+            <h2>MY WEBSITES</h2>
+            <div class="website-grid">
+              <article class="website-card">
+                <div class="website-card-preview">
+                  <img
+                    class="website-card-image"
+                    src="./images/fyoxa-preview.png"
+                    alt="Screenshot of the FYOXA video editor portfolio website"
+                  />
+                </div>
+                <div class="website-card-content">
+                  <h3>FYOXA — Video Editor Portfolio</h3>
+                  <p>A portfolio website for a video editor built on existing open-source UI templates and background effects, which I adapted and customized to match the client's style, adding 4-language support (EN, RU, UK, ES) and commission links.</p>
+                  <a class="website-card-link-placeholder" href="https://fyoxa-website.vercel.app/" target="_blank" rel="noopener noreferrer">website</a>
+                </div>
+              </article>
+              <br>
+              <article class="website-card">
+              <!--добавить сайт с вордпресса по оленик с эскелем-->
+              </article>
+            </div>
+          </section>
+          <a class="examples-back" href="./index.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6M9 12h12"></path></svg>
+            Back to portfolio
+          </a>
+        </div>
+      </div>
+    </main>
+    <footer class="site-footer section-wrap">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">&lt;_</span>
+        <span>portfolio-website<span class="brand-dot">.</span></span>
+      </a>
+      <p>Website examples · Anastasia Jušinskaja</p>
+      <span>© <span id="current-year"></span></span>
+    </footer>
+  </body>
+</html>
