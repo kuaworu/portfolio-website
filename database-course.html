@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="et">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Database topics, practical skills, and SQL examples by Anastasia Jušinskaja." />
+    <meta name="theme-color" content="#0c0a10" />
+    <title>Database coursework - Anastasia Jušinskaja</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./index.html" aria-label="Back to portfolio homepage">
+        <span class="brand-mark" aria-hidden="true">&lt;_</span>
+        <span>portfolio-website<span class="brand-dot">.</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation">
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="navigation" id="primary-navigation" aria-label="Main navigation">
+        <a href="./index.html">Home</a>
+        <a href="#database-contents">Contents</a>
+        <a href="#database-notes">Work notes</a>
+        <a href="./index.html#contacts">Contacts</a>
+      </nav>
+    </header>
+    <main class="examples-page section-wrap" id="home">
+      <div class="examples-shell">
+        <div class="examples-content">
+          <section class="examples-section" id="database-contents">
+            <h2>DATABASE COURSEWORK</h2>
+            <ol class="database-toc">
+              <li><a href="#work-1">Recipe database</a></li>
+              <li><a href="#work-2">Hotel room reservation database</a></li>
+              <li><a href="#work-3">Database keys</a></li>
+              <li><a href="#work-4">SQL Server stored procedures</a></li>
+              <li><a href="#work-5">SQL Server triggers</a></li>
+              <li><a href="#work-6">XAMPP triggers</a></li>
+              <li><a href="#work-7">XAMPP stored procedures</a></li>
+            </ol>
+          </section>
+          <section class="examples-section" id="database-notes">
+            <h2>TOPICS AND PRACTICE</h2>
+            <p class="coursework-intro">Completed coursework in relational database design, keys, queries, procedures, triggers, and permissions using SQL Server and MariaDB.</p>
+            <article class="database-work-section" id="work-1">
+              <h3>1. Recipe database</h3>
+              <p>Completed a recipe database project. Relational design and primary and foreign keys were studied, with skills developed in linking recipe and ingredient tables, writing queries and procedures, and setting role permissions.</p>
+              <pre class="database-code"><code>CREATE TABLE kasutaja (
+    kasutaja_id INT IDENTITY(1,1) PRIMARY KEY,
+    eesnimi VARCHAR(50),
+    perenimi VARCHAR(50)
+);
+
+INSERT INTO kasutaja (eesnimi, perenimi)
+VALUES ('scooby', 'doo'), ('spongebob', 'squarepants');</code></pre>
+            </article>
+            <article class="database-work-section" id="work-2">
+              <h3>2. Hotel room reservation database</h3>
+              <p>Completed a hotel reservation database project. Relational tables and foreign keys were studied, with skills developed in connecting guests, rooms, and reservations. Sample records use cartoon characters.</p>
+              <pre class="database-code"><code>CREATE TABLE guest (
+    id INT IDENTITY(1,1) PRIMARY KEY,
+    first_name VARCHAR(80),
+    last_name VARCHAR(80)
+);
+
+CREATE TABLE reservation (
+    id INT IDENTITY(1,1) PRIMARY KEY,
+    date_in DATE,
+    date_out DATE,
+    guest_id INT REFERENCES guest(id)
+);
+
+INSERT INTO guest (first_name, last_name)
+VALUES ('patrick', 'star'), ('shaggy', 'rogers');</code></pre>
+            </article>
+            <article class="database-work-section" id="work-3">
+              <h3>3. Database keys</h3>
+              <p>Completed database key exercises covering primary, foreign, unique, composite, compound, super, candidate, and alternate keys. Skills include choosing identifiers and defining table relationships, such as employee access to repositories.</p>
+              <pre class="database-code"><code>CREATE TABLE repo_access (
+    employee_id INT REFERENCES employees(employee_id),
+    repo_id INT REFERENCES repositories(repo_id),
+    PRIMARY KEY (employee_id, repo_id)
+);</code></pre>
+            </article>
+            <article class="database-work-section" id="work-4">
+              <h3>4. SQL Server stored procedures</h3>
+              <p>Completed SQL Server stored procedure exercises. Parameters, filtering, conditional queries, and dynamic SQL were studied, with skills developed in creating procedures to add, delete, and search records.</p>
+              <pre class="database-code"><code>CREATE PROCEDURE add_guest
+    @first_name VARCHAR(80),
+    @last_name VARCHAR(80)
+AS
+BEGIN
+    INSERT INTO guest (first_name, last_name)
+    VALUES (@first_name, @last_name);
+END;
+
+EXEC add_guest 'scooby', 'doo';</code></pre>
+            </article>
+            <article class="database-work-section" id="work-5">
+              <h3>5. SQL Server triggers</h3>
+              <p>Completed SQL Server trigger exercises for INSERT, UPDATE, and DELETE events. Skills include recording database changes, operations, and affected data in an audit log.</p>
+              <pre class="database-code"><code>CREATE TRIGGER log_city_insert
+ON cities
+AFTER INSERT
+AS
+INSERT INTO audit_log (action_name, changed_at, city_name)
+SELECT 'INSERT', GETDATE(), city_name
+FROM inserted;</code></pre>
+            </article>
+            <article class="database-work-section" id="work-6">
+              <h3>6. XAMPP triggers</h3>
+              <p>Completed an introduction to XAMPP triggers. Automatic actions on table changes were studied; the supplied notes contain screenshots but no SQL source code.</p>
+            </article>
+            <article class="database-work-section" id="work-7">
+              <h3>7. XAMPP stored procedures</h3>
+              <p>Completed MariaDB stored procedure exercises. Input and output parameters, searches, and aggregate functions were studied, with skills in record operations and calculations. The example searches animals by first letter.</p>
+              <pre class="database-code"><code>DELIMITER $$
+CREATE PROCEDURE search_animal(IN first_letter CHAR(1))
+BEGIN
+    SELECT loomnimi, kaal
+    FROM loomad
+    WHERE loomnimi LIKE CONCAT(first_letter, '%');
+END$$
+DELIMITER ;</code></pre>
+            </article>
+          </section>
+          <a class="examples-back" href="#database-contents">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6M9 12h12"></path></svg> Back to contents </a>
+        </div>
+      </div>
+    </main>
+    <footer class="site-footer section-wrap">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">&lt;_</span>
+        <span>portfolio-website<span class="brand-dot">.</span></span>
+      </a>
+      <p>Database coursework · Anastasia Jušinskaja</p>
+      <span>© <span id="current-year"></span></span>
+    </footer>
+  </body>
+</html>
