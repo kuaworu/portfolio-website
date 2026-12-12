@@ -18,8 +18,8 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --background: #08060c;
-  --surface: #100d16;
+  --background: #0d0a12;
+  --surface: #17131f;
   --surface-muted: #1b1525;
   --foreground: #faf7ff;
   --muted: #a89bb9;
@@ -41,11 +41,75 @@ html {
 body {
   min-width: 320px;
   margin: 0;
-  background:
-    radial-gradient(ellipse at 50% 0, color-mix(in srgb, var(--accent) 7%, transparent), transparent 38rem),
-    var(--background);
+  background: var(--background);
   color: var(--foreground);
   transition: background-color 240ms ease, color 240ms ease;
+}
+
+body::before {
+  position: fixed;
+  z-index: 1;
+  inset: 0;
+  background: radial-gradient(ellipse 52vw 85vh at 50% 45%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 72%);
+  content: "";
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+.starfield {
+  position: fixed;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+}
+
+.starfield__star {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  border-radius: 50%;
+  background: rgba(245, 236, 255, 0.76);
+  opacity: 0.72;
+  transform: translate(-50%, -50%);
+  transition: background-color 150ms ease, box-shadow 150ms ease, opacity 150ms ease, transform 150ms ease;
+}
+
+.starfield__star--large {
+  width: 1.5px;
+  height: 1.5px;
+  background: rgba(242, 226, 255, 0.82);
+}
+
+.starfield__star.is-lit {
+  z-index: 1;
+  background: #efe4ff;
+  opacity: 0.92;
+  transform: translate(-50%, -50%) scale(1.45);
+  box-shadow: 0 0 4px 1px rgba(195, 155, 255, 0.55);
+}
+
+body::after {
+  position: fixed;
+  z-index: 19;
+  inset: 0;
+  background:
+    radial-gradient(190px circle at var(--cursor-x, -1000px) var(--cursor-y, -1000px), rgba(195, 155, 255, 0.13), transparent 78%),
+    radial-gradient(62px circle at var(--cursor-x, -1000px) var(--cursor-y, -1000px), rgba(232, 216, 255, 0.1), transparent 100%);
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  transition: opacity 180ms ease;
+}
+
+:root.cursor-light-active body::after {
+  opacity: 1;
+}
+
+main,
+.site-footer {
+  position: relative;
+  z-index: 2;
 }
 
 button,
@@ -211,9 +275,11 @@ button {
   border: 1px solid var(--line);
   border-radius: 30px;
   background:
-    linear-gradient(145deg, color-mix(in srgb, var(--surface) 96%, var(--accent)), var(--surface) 52%),
-    var(--surface);
-  box-shadow: var(--shadow);
+    radial-gradient(ellipse at 12% 0, color-mix(in srgb, var(--accent) 11%, transparent), transparent 58%),
+    color-mix(in srgb, var(--surface) 66%, transparent);
+  box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  -webkit-backdrop-filter: blur(24px) saturate(135%);
+  backdrop-filter: blur(24px) saturate(135%);
   text-align: center;
 }
 
@@ -401,9 +467,9 @@ p {
 
 .about-section {
   display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
+  grid-template-columns: minmax(0, 0.65fr) minmax(0, 1.35fr);
   align-items: start;
-  gap: clamp(35px, 8vw, 100px);
+  gap: clamp(24px, 3vw, 45px);
   border-top: 1px solid var(--line);
 }
 
@@ -426,6 +492,85 @@ p {
   color: var(--muted);
   font-size: 14px;
   line-height: 1.9;
+}
+
+.recommendations-section .section-heading {
+  margin-bottom: 28px;
+}
+
+.recommendations-section .section-heading h2 {
+  font-size: clamp(30px, 4.5vw, 46px);
+}
+
+.recommendations-intro {
+  max-width: 530px;
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.recommendation-list {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+}
+
+.recommendation-item {
+  display: grid;
+  min-height: 94px;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding: 17px 22px;
+  transition: background 160ms ease;
+}
+
+.recommendation-item + .recommendation-item {
+  border-top: 1px solid var(--line);
+}
+
+.recommendation-item:hover {
+  background: color-mix(in srgb, var(--accent) 5%, var(--surface));
+}
+
+.recommendation-number {
+  color: var(--accent);
+  font-family: "DM Mono", monospace;
+  font-size: 13px;
+}
+
+.recommendation-item div {
+  min-width: 0;
+}
+
+.recommendation-item h3 {
+  margin: 0 0 5px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.recommendation-item p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.recommendation-file {
+  min-height: 36px;
+  padding: 0 13px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--surface-muted);
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.recommendation-file:disabled {
+  cursor: not-allowed;
+  opacity: 0.62;
 }
 
 .projects-section {
@@ -989,6 +1134,17 @@ p {
 
   .about-copy p {
     font-size: 13px;
+  }
+
+  .recommendation-item {
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .recommendation-file {
+    grid-column: 2;
+    justify-self: start;
   }
 
   .project-grid {
