@@ -498,6 +498,45 @@ p {
   border-top: 1px solid var(--line);
 }
 
+.contacts-section .section-heading {
+  max-width: 720px;
+}
+
+.contact-intro {
+  max-width: 530px;
+  margin: 22px 0 16px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.contact-email {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0;
+  font-size: 14px;
+}
+
+.contact-email span {
+  color: var(--muted);
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.contact-email a {
+  color: var(--accent);
+  font-weight: 500;
+  transition: color 160ms ease;
+}
+
+.contact-email a:hover {
+  color: var(--foreground);
+}
+
 .examples-page {
   width: min(100% - 48px, 920px);
   min-height: 100vh;
