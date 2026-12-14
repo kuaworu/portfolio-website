@@ -3,6 +3,11 @@ const themeToggle = document.querySelector(".theme-toggle");
 const menuToggle = document.querySelector(".menu-toggle");
 const navigation = document.querySelector(".navigation");
 const year = document.querySelector("#current-year");
+const unlockScreen = document.querySelector("#unlock-screen");
+const unlockButton = document.querySelector("#unlock-button");
+const skipUnlockKey = "skipUnlockForNavigation";
+const skipUnlock = sessionStorage.getItem(skipUnlockKey) === "true";
+sessionStorage.removeItem(skipUnlockKey);
 const starPositions = [
   [4, 9], [11, 22], [18, 7], [25, 18], [32, 5], [8, 25], [89, 29], [95, 21],
   [2, 29], [2, 53], [17, 90], [98, 4], [79, 61], [97, 51], [62, 6], [69, 17],
@@ -10,8 +15,13 @@ const starPositions = [
   [49, 49], [57, 39], [66, 47], [74, 35], [82, 50], [91, 39], [4, 67], [13, 81],
   [21, 63], [29, 77], [38, 68], [46, 84], [55, 65], [64, 79], [72, 68], [81, 84],
   [89, 65], [97, 78], [28, 26, 1.5], [72, 15, 1.5], [59, 57, 1.5], [9, 57, 1.5],
-  [94, 91, 1.5],
+  [94, 91, 1.5], [2, 16], [13, 13], [22, 25], [35, 10], [42, 20], [52, 7],
+  [59, 22], [68, 28], [75, 20], [86, 8], [96, 14], [10, 44], [19, 58],
+  [27, 51], [36, 60], [44, 54], [52, 32], [61, 43], [69, 52], [77, 43],
+  [85, 57], [94, 47], [7, 74], [18, 87], [34, 86], [43, 72], [52, 93],
+  [60, 83], [71, 92], [78, 60], [87, 78], [96, 67],
 ];
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const starfield = document.createElement("div");
 starfield.className = "starfield";
 starfield.setAttribute("aria-hidden", "true");
@@ -23,7 +33,11 @@ const stars = starPositions.map(([x, y, size = 1]) => {
   starfield.append(element);
   return { element, x, y };
 });
-document.body.prepend(starfield);
+if (unlockScreen) {
+  unlockScreen.prepend(starfield);
+} else {
+  document.body.prepend(starfield);
+}
 
 function setTheme(theme) {
   root.dataset.theme = theme;
@@ -73,7 +87,44 @@ document.addEventListener("click", (event) => {
   }
 });
 
+document.querySelectorAll('a[href]').forEach((link) => {
+  const destination = new URL(link.href, window.location.href);
+  if (destination.pathname.endsWith("/index.html") && destination.pathname !== window.location.pathname) {
+    link.addEventListener("click", () => {
+      sessionStorage.setItem(skipUnlockKey, "true");
+    });
+  }
+});
+
 year.textContent = new Date().getFullYear();
+
+if (unlockScreen && unlockButton && !skipUnlock) {
+  document.body.classList.add("is-locked");
+  document.querySelectorAll("body > :not(#unlock-screen)").forEach((element) => {
+    element.inert = true;
+  });
+
+  window.setTimeout(() => {
+    unlockScreen.classList.add("is-ready");
+    unlockButton.disabled = false;
+  }, 900);
+
+  unlockButton.addEventListener("click", () => {
+    unlockScreen.classList.add("is-leaving");
+    unlockButton.disabled = true;
+    window.setTimeout(() => {
+      document.body.prepend(starfield);
+      document.body.classList.remove("is-locked");
+      document.querySelectorAll("body > :not(#unlock-screen)").forEach((element) => {
+        element.inert = false;
+      });
+      unlockScreen.remove();
+    }, prefersReducedMotion ? 0 : 1350);
+  });
+} else if (unlockScreen) {
+  unlockScreen.remove();
+  document.body.prepend(starfield);
+}
 
 if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
   let pointerFrame = 0;

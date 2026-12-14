@@ -10,6 +10,13 @@
     <script src="./script.js" defer></script>
   </head>
   <body>
+    <div class="unlock-screen" id="unlock-screen">
+      <div class="unlock-screen__bar unlock-screen__bar--top" aria-hidden="true"></div>
+      <div class="unlock-screen__bar unlock-screen__bar--bottom" aria-hidden="true"></div>
+      <button class="unlock-screen__button" id="unlock-button" type="button" aria-label="Unlock portfolio" disabled>
+        UNLOCK
+      </button>
+    </div>
     <header class="site-header">
       <a class="brand" href="#home" aria-label="Go to homepage">
         <span class="brand-mark" aria-hidden="true">&gt;_</span>
@@ -82,27 +89,17 @@
           </article>
           <article class="recommendation-item reveal">
             <span class="recommendation-number">02</span>
-            <div><h3>Recommendation - </h3><p>Teacher of Introduction to Operating Systems</p></div>
-            <button class="recommendation-file" type="button" disabled>Open file</button>
-          </article>
-          <article class="recommendation-item reveal">
-            <span class="recommendation-number">03</span>
-            <div><h3>Recommendation - </h3><p>Teacher of Programming</p></div>
-            <button class="recommendation-file" type="button" disabled>Open file</button>
-          </article>
-          <article class="recommendation-item reveal">
-            <span class="recommendation-number">04</span>
-            <div><h3>Recommendation - </h3><p>Teacher of Linux and scripting</p></div>
-            <button class="recommendation-file" type="button" disabled>Open file</button>
-          </article>
-          <article class="recommendation-item reveal">
-            <span class="recommendation-number">05</span>
             <div><h3>Recommendation - </h3><p>Teacher of Cybersecurity and Application Servers</p></div>
             <button class="recommendation-file" type="button" disabled>Open file</button>
           </article>
           <article class="recommendation-item reveal">
-            <span class="recommendation-number">06</span>
+            <span class="recommendation-number">03</span>
             <div><h3>Recommendation - </h3><p>Teacher of Networks</p></div>
+            <button class="recommendation-file" type="button" disabled>Open file</button>
+          </article>
+          <article class="recommendation-item reveal">
+            <span class="recommendation-number">04</span>
+            <div><h3>Recommendation - </h3><p>Teacher of Programming</p></div>
             <button class="recommendation-file" type="button" disabled>Open file</button>
           </article>
         </div>
@@ -154,6 +151,7 @@
           <h2>CONTACTS</h2>
           <p class="contact-intro">If you are interested in my portfolio, here are my contact details.</p>
           <p class="contact-email"><span>Email</span><a href="mailto:jushinskaja.n@gmail.com">jushinskaja.n@gmail.com</a></p>
+          <br><br>
         </div>
       </section>
     </main>
