@@ -128,6 +128,7 @@ if (unlockScreen && unlockButton && !skipUnlock) {
 
 if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
   let pointerFrame = 0;
+  let activeTiltCard = null;
 
   window.addEventListener("pointermove", (event) => {
     if (pointerFrame) cancelAnimationFrame(pointerFrame);
@@ -145,6 +146,28 @@ if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
         element.classList.toggle("is-lit", Math.hypot(event.clientX - starX, event.clientY - starY) < 110);
       });
 
+      if (!prefersReducedMotion) {
+        const card = event.target instanceof Element
+          ? event.target.closest(".hero-card, .project-card, .website-card, .coursework-card")
+          : null;
+
+        if (card) {
+          if (activeTiltCard && activeTiltCard !== card) {
+            activeTiltCard.classList.remove("is-tilting");
+          }
+          const bounds = card.getBoundingClientRect();
+          const x = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
+          const y = Math.max(0, Math.min(1, (event.clientY - bounds.top) / bounds.height));
+          card.style.setProperty("--tilt-x", `${(0.5 - y) * 7}deg`);
+          card.style.setProperty("--tilt-y", `${(x - 0.5) * 7}deg`);
+          card.classList.add("is-tilting");
+          activeTiltCard = card;
+        } else {
+          activeTiltCard?.classList.remove("is-tilting");
+          activeTiltCard = null;
+        }
+      }
+
       pointerFrame = 0;
     });
   });
@@ -152,5 +175,7 @@ if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
   document.documentElement.addEventListener("pointerleave", () => {
     root.classList.remove("cursor-light-active");
     stars.forEach(({ element }) => element.classList.remove("is-lit"));
+    activeTiltCard?.classList.remove("is-tilting");
+    activeTiltCard = null;
   });
 }
