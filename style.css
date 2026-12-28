@@ -589,6 +589,23 @@ p {
   line-height: 1.9;
 }
 
+.cv-link {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  margin-top: 4px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--accent);
+  color: var(--foreground);
+  font-size: 13px;
+  font-weight: 600;
+  transition: color 180ms ease;
+}
+
+.cv-link:hover {
+  color: var(--accent);
+}
+
 .recommendations-section .section-heading {
   margin-bottom: 22px;
 }
